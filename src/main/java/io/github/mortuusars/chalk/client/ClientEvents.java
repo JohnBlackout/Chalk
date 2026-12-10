@@ -66,7 +66,7 @@ public class ClientEvents {
         BlockHitResult hitResult = event.getTarget();
         BlockPos pos = hitResult.getBlockPos();
         if (!(minecraft.level.getBlockState(pos).getBlock() instanceof MarkBlock)
-              || !(MarkBlock.getMarkAt(minecraft.level, hitResult.getLocation()) instanceof DrawnMark mark)) {
+              || !(((Object) MarkBlock.getMarkAt(minecraft.level, hitResult.getLocation())) instanceof DrawnMark mark)) {
             return;
         }
 

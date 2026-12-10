@@ -100,7 +100,7 @@ public record MarkSymbol(ResourceLocation texture, int rotationOffset, Orientati
         }
         return registry.getHolder(DEFAULT)
               .<Holder<MarkSymbol>>map(h -> h)
-              .or(registry::getAny)
+              .or(() -> registry.holders().findFirst())
               .orElseThrow(() -> new IllegalStateException("No mark symbols are registered."));
     }
 

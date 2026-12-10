@@ -118,7 +118,7 @@ public class OldChalkMarkBlock extends BaseEntityBlock {
             Direction facing = state.getValue(FACING);
 
             // Old block is replaced by the new one here (setBlock inside getExistingOrPlaceNew):
-            if (MarkBlock.getExistingOrPlaceNew(level, pos) instanceof MarkBlockEntity blockEntity) {
+            if (((Object) MarkBlock.getExistingOrPlaceNew(level, pos)) instanceof MarkBlockEntity blockEntity) {
                 blockEntity.getMarks().set(facing, mark);
                 blockEntity.marksChanged();
                 return;

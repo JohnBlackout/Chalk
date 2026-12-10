@@ -94,7 +94,6 @@ public class Chalk {
                     .instabreak()
                     .noOcclusion()
                     .noCollission()
-                    .noTerrainParticles()
                     .lightLevel(state -> state.getValue(MarkBlock.GLOWING) ? 5 : 0)
                     .sound(SoundType.NETHER_WART)));
 

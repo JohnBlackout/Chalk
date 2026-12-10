@@ -25,7 +25,7 @@ public class ClientHelper {
               && hitResult.getType() != HitResult.Type.MISS
               && level.getWorldBorder().isWithinBounds(pos)
               && level.getBlockState(pos).getBlock() instanceof MarkBlock) {
-            if (MarkBlock.getMarkAt(level, hitResult.getLocation()) instanceof DrawnMark mark) {
+            if (((Object) MarkBlock.getMarkAt(level, hitResult.getLocation())) instanceof DrawnMark mark) {
                 ChalkPackets.sendToServer(new DestroyMarkServerboundPacket(pos, mark.facing()));
             }
 
@@ -46,7 +46,7 @@ public class ClientHelper {
               && hitResult.getType() != HitResult.Type.MISS
               && level.getWorldBorder().isWithinBounds(pos)
               && level.getBlockState(pos).getBlock() instanceof MarkBlock
-              && MarkBlock.getMarkAt(level, hitResult.getLocation()) instanceof DrawnMark mark) {
+              && ((Object) MarkBlock.getMarkAt(level, hitResult.getLocation())) instanceof DrawnMark mark) {
             ChalkPackets.sendToServer(new DestroyMarkServerboundPacket(pos, mark.facing()));
         }
     }

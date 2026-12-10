@@ -43,7 +43,23 @@ public class AbstractInHandContainerScreen<T extends AbstractInHandContainerMenu
         updateButtons();
         renderBackground(guiGraphics);
         super.render(guiGraphics, mouseX, mouseY, partialTick);
+        renderSlotsOverlays(guiGraphics);
         renderTooltip(guiGraphics, mouseX, mouseY);
+    }
+
+    /**
+     * 1.20.1: AbstractContainerScreen#renderSlot is private, so overlays on top of slot items are drawn after the
+     * screen is rendered (slot coordinates are relative to leftPos/topPos).
+     */
+    protected void renderSlotsOverlays(GuiGraphics guiGraphics) {
+        guiGraphics.pose().pushPose();
+        guiGraphics.pose().translate(leftPos, topPos, 0);
+        for (Slot slot : menu.slots) {
+            if (slot.isActive()) {
+                renderSlotOverlays(guiGraphics, slot);
+            }
+        }
+        guiGraphics.pose().popPose();
     }
 
     protected void updateButtons() {
@@ -53,12 +69,6 @@ public class AbstractInHandContainerScreen<T extends AbstractInHandContainerMenu
     @Override
     protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
         guiGraphics.blit(texture, leftPos, topPos, 0, 0, imageWidth, imageHeight);
-    }
-
-    @Override
-    protected void renderSlot(@NotNull GuiGraphics guiGraphics, @NotNull Slot slot) {
-        super.renderSlot(guiGraphics, slot);
-        renderSlotOverlays(guiGraphics, slot);
     }
 
     protected void renderSlotOverlays(GuiGraphics guiGraphics, Slot slot) {

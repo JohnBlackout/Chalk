@@ -53,6 +53,21 @@ public class ChalkBoxScreen extends AbstractInHandContainerScreen<ChalkBoxMenu> 
             graphics.blit(TEXTURE, leftPos + 133, topPos + 34, imageWidth, 0, 25, 18);
             renderGlowingBar(graphics, mouseX, mouseY, partialTick);
         }
+
+        // Drawn under the items (1.20.1 has no per-slot render hook):
+        for (Slot slot : getMenu().slots) {
+            int x = leftPos + slot.x;
+            int y = topPos + slot.y;
+            if (slot.index == selectedSlot && slot.index < ChalkBoxContents.CHALK_SLOTS) {
+                Sprites.blit(graphics, SELECTED_CHALK_SLOT_OVERLAY_SPRITE, x - 2, y - 2, 20, 20);
+            }
+            if (slot.index < ChalkBoxContents.CHALK_SLOTS && !slot.hasItem()) {
+                Sprites.blit(graphics, CHALK_SLOT_PLACEHOLDER_SPRITE, x - 1, y - 1, 18, 18);
+            }
+            if (getMenu().isGlowEnabled() && slot.index == ChalkBoxContents.GLOWINGS_SLOT && !slot.hasItem()) {
+                Sprites.blit(graphics, GLOWING_SLOT_PLACEHOLDER_SPRITE, x - 1, y - 1, 18, 18);
+            }
+        }
     }
 
     @Override
@@ -94,28 +109,6 @@ public class ChalkBoxScreen extends AbstractInHandContainerScreen<ChalkBoxMenu> 
         if (glowingBarFillLevel > 0) {
             Sprites.blit(graphics, GLOW_BAR_SPRITE, 5, 18, 0, 18 - glowingBarFillLevel,
                   getLeftPos() + 153, getTopPos() + 34 + 18 - glowingBarFillLevel, 5, glowingBarFillLevel);
-        }
-    }
-
-    @Override
-    protected void renderSlot(@NotNull GuiGraphics guiGraphics, @NotNull Slot slot) {
-        // renderSlotOverlays renders on top of the durability bar, so we render it before the item
-        if (slot.index == selectedSlot) {
-            Sprites.blit(guiGraphics, SELECTED_CHALK_SLOT_OVERLAY_SPRITE, slot.x - 2, slot.y - 2, 20, 20);
-        }
-        super.renderSlot(guiGraphics, slot);
-    }
-
-    @Override
-    protected void renderSlotOverlays(GuiGraphics guiGraphics, Slot slot) {
-        super.renderSlotOverlays(guiGraphics, slot);
-        if (slot.index < ChalkBoxContents.CHALK_SLOTS) {
-            if (!slot.hasItem()) {
-                Sprites.blit(guiGraphics, CHALK_SLOT_PLACEHOLDER_SPRITE, slot.x - 1, slot.y - 1, 18, 18);
-            }
-        }
-        if (getMenu().isGlowEnabled() && slot.index == ChalkBoxContents.GLOWINGS_SLOT && !slot.hasItem()) {
-            Sprites.blit(guiGraphics, GLOWING_SLOT_PLACEHOLDER_SPRITE, slot.x - 1, slot.y - 1, 18, 18);
         }
     }
 

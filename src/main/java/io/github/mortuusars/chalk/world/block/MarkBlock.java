@@ -182,7 +182,7 @@ public class MarkBlock extends BaseEntityBlock {
         if (Config.get(Config.Server.GLOWING_ENABLED)
               && usedStack.is(Chalk.Tags.Items.GLOWINGS)
               && level.getBlockEntity(pos) instanceof MarkBlockEntity blockEntity
-              && getMarkAt(level, hitResult.getLocation()) instanceof DrawnMark drawnMark
+              && ((Object) getMarkAt(level, hitResult.getLocation())) instanceof DrawnMark drawnMark
               && !drawnMark.mark().glowing()) {
             Direction facing = drawnMark.facing();
             Mark existingMark = drawnMark.mark();
@@ -218,7 +218,7 @@ public class MarkBlock extends BaseEntityBlock {
     }
 
     public ItemStack pick(Player player, BlockGetter level, HitResult hitResult) {
-        if (getMarkAt(level, hitResult.getLocation()) instanceof DrawnMark mark) {
+        if (((Object) getMarkAt(level, hitResult.getLocation())) instanceof DrawnMark mark) {
             int color = mark.mark().color();
             return MarkDrawable.findMatching(player.getInventory(), color, player.isCreative()
                   ? () -> ChalkItem.create(color, 0)
@@ -229,7 +229,7 @@ public class MarkBlock extends BaseEntityBlock {
 
     public void removeMarkWithEffects(Level level, BlockPos pos, Direction facing) {
         if (level.getBlockEntity(pos) instanceof MarkBlockEntity blockEntity
-              && blockEntity.getMarks().get(facing) instanceof Mark mark) {
+              && ((Object) blockEntity.getMarks().get(facing)) instanceof Mark mark) {
 
             blockEntity.getMarks().remove(facing);
             blockEntity.marksChanged();

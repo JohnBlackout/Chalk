@@ -52,7 +52,7 @@ public interface MarkDrawable {
         Direction markFacing = clickedFace;
 
         if (player.level().getBlockState(clickedPos).getBlock() instanceof MarkBlock
-              && MarkBlock.getMarkAt(player.level(), clickedLocation) instanceof DrawnMark existingMark) {
+              && ((Object) MarkBlock.getMarkAt(player.level(), clickedLocation)) instanceof DrawnMark existingMark) {
             markFacing = existingMark.facing();
         } else {
             markPos = clickedPos.relative(clickedFace);
@@ -143,12 +143,12 @@ public interface MarkDrawable {
     }
 
     default boolean drawMark(Player player, MarkDrawingContext context, Mark mark) {
-        if (getExistingMark(player.level(), context) instanceof Mark existingMark
+        if (((Object) getExistingMark(player.level(), context)) instanceof Mark existingMark
               && !shouldMarkReplaceAnother(existingMark, mark)) {
             return false;
         }
 
-        if (placeMark(player.level(), context.markPos(), context.markFacing(), mark) instanceof Mark drawnMark) {
+        if (((Object) placeMark(player.level(), context.markPos(), context.markFacing(), mark)) instanceof Mark drawnMark) {
             onMarkDrawn(player, context, drawnMark);
             player.swing(context.hand());
             return true;
@@ -158,7 +158,7 @@ public interface MarkDrawable {
     }
 
     default @Nullable Mark placeMark(Level level, BlockPos markPos, Direction markFacing, Mark mark) {
-        if (!(MarkBlock.getExistingOrPlaceNew(level, markPos) instanceof MarkBlockEntity blockEntity)) {
+        if (!(((Object) MarkBlock.getExistingOrPlaceNew(level, markPos)) instanceof MarkBlockEntity blockEntity)) {
             return null;
         }
 
