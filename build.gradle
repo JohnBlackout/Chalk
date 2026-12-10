@@ -1,314 +1,96 @@
+// Unofficial local backport of Chalk 2.0.4 (1.21.1 NeoForge/Fabric) to 1.20.1 Forge.
+// Toolchain: ForgeGradle 6 + Java 17 (same as the Excessive Utilities backport). No mixins, no access transformer.
+
 plugins {
-    id 'dev.architectury.loom' version '1.13-SNAPSHOT' apply false
-    id 'architectury-plugin' version '3.4-SNAPSHOT'
-    id 'com.gradleup.shadow' version '8.3.6' apply false
-    id "me.modmuss50.mod-publish-plugin" version "2.1.1"
+	id 'java-library'
+	id 'idea'
+	id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
 }
 
-architectury {
-    minecraft = rootProject.minecraft_version
+version = "${mod_version}-backport"
+group = project.mod_group_id
+base.archivesName = "${mod_id}-${minecraft_version}"
+
+println("Building version: ${version}")
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+	mappings channel: 'official', version: minecraft_version
+	copyIdeResources = true
+
+	runs {
+		configureEach {
+			workingDirectory project.file('run')
+			property 'forge.logging.markers', 'REGISTRIES'
+			property 'forge.logging.console.level', 'debug'
+
+			mods {
+				"${mod_id}" {
+					source sourceSets.main
+				}
+			}
+		}
+
+		client {}
+
+		server {
+			args '--nogui'
+		}
+	}
 }
 
-allprojects {
-    group = rootProject.maven_group
-    version = rootProject.mod_version
+repositories {
+	// JEI
+	maven {
+		name = "Jared's maven"
+		url = 'https://maven.blamejared.com/'
+	}
+	maven { url = 'https://maven.minecraftforge.net/' }
 }
 
-subprojects {
-    apply plugin: 'dev.architectury.loom'
-    apply plugin: 'architectury-plugin'
-    apply plugin: 'maven-publish'
+dependencies {
+	minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
-    base {
-        archivesName = "$rootProject.archives_name-$project.name-$rootProject.minecraft_version"
-    }
-
-    repositories {
-        var localPath = System.getenv("MAVEN_LOCAL")
-        if (localPath != null) {
-            maven {
-                name = 'mortuusarsLocal'
-                url = uri(localPath + "/maven")
-            }
-        }
-
-        var resourcesPath = System.getenv("MAVEN_GITHUB_RESOURCES")
-        if (resourcesPath != null) {
-            maven {
-                name = 'mortuusarsGithubResources'
-                url = uri(resourcesPath + "/maven")
-            }
-        }
-
-        maven {
-            name = "mortuusars github resources"
-            url = "https://raw.githubusercontent.com/mortuusars/resources/main/maven/"
-        }
-
-        maven {
-            name = "NeoForge"
-            url "https://maven.neoforged.net/releases/"
-        }
-        maven {
-            name = 'ParchmentMC'
-            url = 'https://maven.parchmentmc.org'
-        }
-
-        maven {
-            name = "Curseforge"
-            url 'https://www.cursemaven.com'
-            content {
-                includeGroup "curse.maven"
-            }
-        }
-        maven {
-            name = "Modrinth"
-            url = "https://api.modrinth.com/maven"
-            content {
-                includeGroup "maven.modrinth"
-            }
-        }
-        maven {
-            name = "ModMaven"
-            url = "https://modmaven.dev"
-        }
-
-        // Forge Config API Port
-        maven {
-            name = "Fuzs Mod Resources"
-            url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/"
-        }
-
-        // CarryOn
-        maven {
-            url "https://maven.blamejared.com/"
-        }
-
-        // KubeJS
-        maven {
-            url "https://maven.latvian.dev/releases"
-            content {
-                includeGroup "dev.latvian.mods"
-                includeGroup "dev.latvian.apps"
-            }
-        }
-        maven {
-            url 'https://jitpack.io'
-            content {
-                includeGroup "com.github.rtyley"
-            }
-        }
-
-        // Create, Ponder, Flywheel
-        maven {
-            url "https://maven.createmod.net"
-        }
-        // Registrate
-        maven {
-            url "https://maven.ithundxr.dev/snapshots"
-        }
-
-        // Sable
-        maven {
-            url = "https://maven.ryanhcode.dev/releases"
-        }
-
-        // moddedmc.wiki, etc.
-        maven {
-            url "https://maven.sinytra.org"
-        }
-
-        // EMI
-        maven {
-            name = "TerraformersMC"
-            url = "https://maven.terraformersmc.com/"
-        }
-    }
-
-    loom {
-        silentMojangMappingsLicense()
-        runs {
-            client {
-                vmArgs '-XX:+AllowEnhancedClassRedefinition', '-XX:HotswapAgent=fatjar'
-            }
-        }
-    }
-
-    dependencies {
-        minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
-
-        mappings loom.layered() {
-            officialMojangMappings()
-            parchment("org.parchmentmc.data:parchment-${parchment_version}@zip")
-        }
-    }
-
-    java {
-        // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-        // if it is present.
-        // If you remove this line, sources will not be generated.
-        withSourcesJar()
-
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
-    }
-
-    tasks.withType(JavaCompile).configureEach {
-        it.options.release = 21
-    }
-
-    processResources {
-        var expandProps = [
-                minecraft_version            : minecraft_version,
-                minecraft_version_range      : minecraft_version_range,
-                neoforge_version             : neoforge_version,
-                neoforge_version_range       : neoforge_version_range,
-                neoforge_loader_version_range: neoforge_loader_version_range,
-                mod_id                       : mod_id,
-                mod_name                     : mod_name,
-                mod_version                  : mod_version,
-                mod_authors                  : mod_authors,
-                mod_description              : mod_description,
-                mod_issues                   : mod_issues,
-                mod_page                     : mod_page,
-                mod_github                   : mod_github,
-                mod_license                  : mod_license,
-                maven_group                  : maven_group
-        ]
-        filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/neoforge.mods.toml', "*.mixins.json"]) {
-            expand expandProps
-        }
-        inputs.properties(expandProps)
-    }
-
-    publishing {
-        publications {
-            maven(MavenPublication) {
-                artifactId = "${mod_id}-${minecraft_version}-${project.name}"
-                version = "${mod_version}"
-                from components.java
-            }
-        }
-
-        repositories {
-            var localPath = System.getenv("MAVEN_LOCAL")
-            if (localPath != null) {
-                maven {
-                    name = 'mortuusarsLocal'
-                    url = uri(localPath + "/maven")
-                }
-            }
-
-            var resourcesPath = System.getenv("MAVEN_GITHUB_RESOURCES")
-            if (resourcesPath != null) {
-                maven {
-                    name = 'mortuusarsGithubResources'
-                    url = uri(resourcesPath + "/maven")
-                }
-            }
-        }
-    }
+	compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
+	compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")
 }
 
-/**
- * Gets the first part (topmost) of a changelog file.
- * Expects it to be in the following format:
- * [
- *  ## latest version
- *      changes
- *
- *  ## older version
- *      changes
- * ]
- * Will return an empty string if failed.
- */
-def getLatestVersionChangelog() {
-    def changelogFileName = 'CHANGELOG.md'
-    def changelogFile = file(changelogFileName)
-    if (changelogFile.exists()) {
-        def changelogContent = changelogFile.text
-        def changelogParts = changelogContent.split(/(?m)^##\s/)
-
-        if (changelogParts.size() > 1) {
-            return "## " + changelogParts[1].trim() // First part will always be second in the list
-        } else {
-            println("[WARN] Changelog does not contain any versions.")
-            return ""
-        }
-    } else {
-        println("[WARN] Changelog file <${changelogFileName}> does not exist.")
-        return ""
-    }
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
 }
 
-project.ext.changelog = getLatestVersionChangelog()
+tasks.withType(ProcessResources).configureEach {
+	var replaceProperties = [
+			minecraft_version      : minecraft_version,
+			minecraft_version_range: minecraft_version_range,
+			forge_version          : forge_version,
+			forge_version_range    : forge_version_range,
+			loader_version_range   : loader_version_range,
+			mod_id                 : mod_id,
+			mod_name               : mod_name,
+			mod_license            : mod_license,
+			mod_version            : mod_version,
+			mod_authors            : mod_authors,
+			mod_description        : mod_description
+	]
+	inputs.properties replaceProperties
 
-tasks.register('printLatestVersionChangelog') {
-    doLast {
-        println project.ext.changelog
-    }
+	filesMatching(['META-INF/mods.toml']) {
+		expand replaceProperties
+	}
 }
 
-publishMods {
-    changelog = project.ext.changelog
-
-    if (mod_release_type == "beta") {
-        type = BETA
-    } else if (mod_release_type == "alpha") {
-        type = ALPHA
-    } else {
-        type = STABLE
-    }
-
-    var forceDryRun = false
-    dryRun = forceDryRun
-            || (providers.environmentVariable("CURSEFORGE_TOKEN").getOrNull() == null
-            || providers.environmentVariable("MODRINTH_TOKEN").getOrNull() == null)
-
-    def cfOptions = curseforgeOptions {
-        accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
-        projectId = mod_curseforge_project_id
-        minecraftVersions.add("${minecraft_version}")
-        javaVersions.add(JavaVersion.VERSION_21)
-        clientRequired = true
-        serverRequired = true
-    }
-
-    def mrOptions = modrinthOptions {
-        accessToken = providers.environmentVariable("MODRINTH_TOKEN")
-        projectId = mod_modrinth_project_id
-        minecraftVersions.add("${minecraft_version}")
-    }
-
-    curseforge("curseforgeNeoForge") {
-        from cfOptions
-        file project(":neoforge")
-        modLoaders.add("neoforge")
-        displayName = "${mod_name} - NeoForge ${minecraft_version} - ${mod_version}"
-    }
-
-    curseforge("curseforgeFabric") {
-        from cfOptions
-        file project(":fabric")
-        modLoaders.add("fabric")
-        displayName = "${mod_name} - Fabric ${minecraft_version} - ${mod_version}"
-        requires("fabric-api")
-        requires("forge-config-api-port")
-    }
-
-    modrinth("modrinthNeoForge") {
-        from mrOptions
-        file project(":neoforge")
-        modLoaders.add("neoforge")
-        displayName = "${mod_name} - ${mod_version}"
-    }
-
-    modrinth("modrinthFabric") {
-        from mrOptions
-        file project(":fabric")
-        modLoaders.add("fabric")
-        displayName = "${mod_name} - ${mod_version}"
-        requires("fabric-api")
-        requires("forge-config-api-port")
-    }
+jar {
+	manifest {
+		attributes([
+				'Specification-Title'     : mod_id,
+				'Specification-Vendor'    : mod_authors,
+				'Specification-Version'   : '1',
+				'Implementation-Title'    : project.name,
+				'Implementation-Version'  : project.jar.archiveVersion,
+				'Implementation-Vendor'   : mod_authors
+		])
+	}
+	finalizedBy 'reobfJar'
 }

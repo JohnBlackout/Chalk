@@ -1,0 +1,52 @@
+{
+  "parent": "chalk:adventure/consumed_by_the_light",
+  "criteria": {
+    "draw_black": {
+      "trigger": "chalk:mark_drawn",
+      "conditions": {
+        "location": {
+          "light": {
+            "light": {
+              "max": 7
+            }
+          }
+        },
+        "mark": {
+          "color": {
+            "blue": {
+              "max": 50
+            },
+            "green": {
+              "max": 50
+            },
+            "red": {
+              "max": 50
+            }
+          }
+        },
+        "surface_color": {
+          "colors": [
+            29
+          ]
+        }
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.chalk.alone_in_the_darkness.description"
+    },
+    "icon": {
+      "item": "chalk:chalk",
+      "nbt": "{display:{color:2895150}}"
+    },
+    "title": {
+      "translate": "advancement.chalk.alone_in_the_darkness.title"
+    }
+  },
+  "requirements": [
+    [
+      "draw_black"
+    ]
+  ]
+}

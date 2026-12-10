@@ -1,0 +1,44 @@
+{
+  "parent": "chalk:adventure/alone_in_the_darkness",
+  "criteria": {
+    "draw_green": {
+      "trigger": "chalk:mark_drawn",
+      "conditions": {
+        "mark": {
+          "color": {
+            "brightness": {
+              "min": 0.4
+            },
+            "hue": {
+              "max": 0.35,
+              "min": 0.2
+            },
+            "saturation": {
+              "min": 0.4
+            }
+          }
+        },
+        "surface": {
+          "tag": "minecraft:dirt"
+        }
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.chalk.paint_the_grass.description"
+    },
+    "icon": {
+      "item": "chalk:chalk",
+      "nbt": "{display:{color:7915324}}"
+    },
+    "title": {
+      "translate": "advancement.chalk.paint_the_grass.title"
+    }
+  },
+  "requirements": [
+    [
+      "draw_green"
+    ]
+  ]
+}

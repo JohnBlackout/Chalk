@@ -1,0 +1,32 @@
+{
+  "parent": "chalk:adventure/this_way",
+  "criteria": {
+    "draw_in_village": {
+      "trigger": "chalk:mark_drawn",
+      "conditions": {
+        "structure_tag": "#minecraft:village"
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.chalk.vandalism.description"
+    },
+    "hidden": true,
+    "icon": {
+      "item": "chalk:chalk",
+      "nbt": "{display:{color:12435390}}"
+    },
+    "title": {
+      "translate": "advancement.chalk.vandalism.title"
+    }
+  },
+  "requirements": [
+    [
+      "draw_in_village"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

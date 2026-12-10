@@ -1,0 +1,33 @@
+{
+  "parent": "chalk:adventure/this_way",
+  "criteria": {
+    "make_glowing": {
+      "trigger": "chalk:mark_glowing",
+      "conditions": {
+        "location": {
+          "light": {
+            "light": {
+              "max": 7
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.chalk.guiding_star.description"
+    },
+    "icon": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "title": {
+      "translate": "advancement.chalk.guiding_star.title"
+    }
+  },
+  "requirements": [
+    [
+      "make_glowing"
+    ]
+  ]
+}

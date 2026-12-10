@@ -1,0 +1,57 @@
+{
+  "parent": "minecraft:adventure/root",
+  "criteria": {
+    "draw_in_fortress": {
+      "trigger": "chalk:mark_drawn",
+      "conditions": {
+        "location": {
+          "structure": "minecraft:fortress"
+        }
+      }
+    },
+    "draw_in_mineshaft": {
+      "trigger": "chalk:mark_drawn",
+      "conditions": {
+        "location": {
+          "structure": "minecraft:mineshaft"
+        }
+      }
+    },
+    "draw_in_mineshaft_mesa": {
+      "trigger": "chalk:mark_drawn",
+      "conditions": {
+        "location": {
+          "structure": "minecraft:mineshaft_mesa"
+        }
+      }
+    },
+    "draw_in_stronghold": {
+      "trigger": "chalk:mark_drawn",
+      "conditions": {
+        "location": {
+          "structure": "minecraft:stronghold"
+        }
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.chalk.this_way.description"
+    },
+    "icon": {
+      "item": "chalk:chalk",
+      "nbt": "{display:{color:16767818}}"
+    },
+    "title": {
+      "translate": "advancement.chalk.this_way.title"
+    }
+  },
+  "requirements": [
+    [
+      "draw_in_mineshaft",
+      "draw_in_mineshaft_mesa",
+      "draw_in_fortress",
+      "draw_in_stronghold"
+    ]
+  ]
+}

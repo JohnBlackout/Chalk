@@ -1,0 +1,93 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{ChalkBoxContents:{Items:[{Slot:0b,id:\"chalk:chalk\",Count:1b,tag:{Damage:23}},{Slot:5b,id:\"chalk:chalk\",Count:1b,tag:{display:{color:10329495}}},{Slot:7b,id:\"chalk:chalk\",Count:1b,tag:{Damage:17,display:{color:11546150}}}],Selected:0}}"
+            }
+          ],
+          "name": "chalk:chalk_box",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{ChalkBoxContents:{Items:[{Slot:1b,id:\"chalk:chalk\",Count:1b,tag:{display:{color:10329495}}},{Slot:4b,id:\"chalk:chalk\",Count:1b},{Slot:7b,id:\"chalk:chalk\",Count:1b,tag:{Damage:6,display:{color:3847130}}},{Slot:9b,id:\"minecraft:glowstone_dust\",Count:7b}],Selected:1,Glow:3}}"
+            }
+          ],
+          "name": "chalk:chalk_box",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{ChalkBoxContents:{Items:[{Slot:0b,id:\"chalk:chalk\",Count:1b,tag:{Damage:5,display:{color:3949738}}},{Slot:2b,id:\"chalk:chalk\",Count:1b,tag:{Damage:50,display:{color:15961002}}},{Slot:6b,id:\"chalk:chalk\",Count:1b,tag:{display:{color:16701501}}},{Slot:9b,id:\"minecraft:glow_ink_sac\",Count:1b}],Selected:0,Glow:5}}"
+            }
+          ],
+          "name": "chalk:chalk_box",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{ChalkBoxContents:{Items:[{Slot:1b,id:\"chalk:chalk\",Count:1b,tag:{display:{color:10329495}}},{Slot:6b,id:\"chalk:chalk\",Count:1b,tag:{Damage:14,display:{color:6192150}}}],Selected:1}}"
+            }
+          ],
+          "name": "chalk:chalk_box",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{display:{color:16383998}}"
+            }
+          ],
+          "name": "chalk:chalk",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{display:{color:10329495}}"
+            }
+          ],
+          "name": "chalk:chalk",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{display:{color:1908001}}"
+            }
+          ],
+          "name": "chalk:chalk",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 50
+        }
+      ],
+      "rolls": 2.0
+    }
+  ],
+  "random_sequence": "chalk:chests/abandoned_mineshaft_chalks"
+}

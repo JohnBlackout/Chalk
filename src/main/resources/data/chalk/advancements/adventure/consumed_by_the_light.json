@@ -1,0 +1,53 @@
+{
+  "parent": "chalk:adventure/guiding_star",
+  "criteria": {
+    "draw_white": {
+      "trigger": "chalk:mark_drawn",
+      "conditions": {
+        "location": {
+          "light": {
+            "light": {
+              "min": 11
+            }
+          }
+        },
+        "mark": {
+          "color": {
+            "blue": {
+              "min": 200
+            },
+            "green": {
+              "min": 200
+            },
+            "red": {
+              "min": 200
+            }
+          }
+        },
+        "surface_color": {
+          "colors": [
+            36,
+            8,
+            14
+          ]
+        }
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.chalk.consumed_by_the_light.description"
+    },
+    "icon": {
+      "item": "chalk:chalk"
+    },
+    "title": {
+      "translate": "advancement.chalk.consumed_by_the_light.title"
+    }
+  },
+  "requirements": [
+    [
+      "draw_white"
+    ]
+  ]
+}
